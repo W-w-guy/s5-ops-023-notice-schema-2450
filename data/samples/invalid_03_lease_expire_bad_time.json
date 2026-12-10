@@ -1,0 +1,17 @@
+{
+  "notice_type": "lease_expire",
+  "subscribe_message": {
+    "template_key": "lease_expire",
+    "fields": {
+      "thing1": "示例空间一号站 A-301",
+      "time2": "2026年6月30日",
+      "phrase3": "请续约"
+    }
+  },
+  "in_app": {
+    "title": "租约到期提醒",
+    "body": "租约即将到期，请及时续约。",
+    "action_text": "去续约"
+  },
+  "lint_issues": []
+}

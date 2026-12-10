@@ -1,0 +1,177 @@
+{
+ "pid": 2450,
+ "code": "S5-OPS-023",
+ "title": "通知文案输出 Schema：按订阅消息模板自动生成字段约束",
+ "engine_rel": "pkg/engine.py",
+ "render_rel": "pkg/render.py",
+ "extras": "extras",
+ "csv": "fields_expected.csv",
+ "coverage_csv": "coverage.csv",
+ "md": "notice_schema.md",
+ "id_col": "field_id",
+ "cols": [
+  "field_id",
+  "notice_type",
+  "template_key",
+  "field_name",
+  "field_type",
+  "max_len",
+  "allowed_chars",
+  "is_fact_field"
+ ],
+ "scale": "5 种 notice_type / 5 个 template_key / 18 个提示类字段 / 3 类字符串约束 + time ISO8601 / 10 份样例（5 合法 5 非法）/ 10 条 CI 检查",
+ "intro": "本包按工单【本单范围】交付：① 生成脚本 tools/build_notice_schema.py 读取 config/ops/notice_templates.yaml 为每个订阅消息模板生成字段约束（thing ≤20 字、phrase ≤5 个汉字、character_string ≤32 位字母数字、time 为 ISO 8601），合成 schemas/ops/notice_copy.v1.json；② notice_type 取值 5 种；subscribe_message 含 template_key 与 fields，按 template_key 用 if/then 绑定对应模板子 Schema，只允许模型撰写的提示类字段；③ in_app 含 title ≤30 字、body ≤200 字、action_text ≤6 字；④ 顶层可选 lint_issues；⑤ additionalProperties=false；⑥ CI 校验 yaml 与生成的 Schema 一致，不一致即失败；⑦ 每种通知类型各 1 份合法与 1 份非法虚构样例（共 10 份）。校验通过的内容只进复核队列、不得直接对外发送，AI 不计算金额，样例全部虚构。",
+ "coverage_title": "5 种通知类型与字段覆盖对照",
+ "nondeterministic_note": "生成器只读 yaml 与固定常量，无随机、不读系统时间；同一份 yaml 在任何机器重跑产出字节级一致（已在 Windows 与 Ubuntu 两侧核对 md5）。",
+ "fiction": "5 种通知类型的样例内容（活动名称、企业名、报修单号、会议室名等）全部为手写虚构常量，统一以「示例」开头或带「（虚构）」标识；不含真实企业与个人信息，交付物中不出现客户名称；样例中不含任何金额字段（AI 不计算金额）。",
+ "rules": [
+  "config/ops/notice_templates.yaml 是唯一数据源；schemas/ops/notice_copy.v1.json 必须由 tools/build_notice_schema.py 从它生成，不得手改。",
+  "notice_type 取值恰为 5 种：activity_remind / member_review / lease_expire / repair_progress / visit_invite。",
+  "subscribe_message 必含 template_key 与 fields；template_key 必须是 5 个已知 key 之一。",
+  "fields 按 template_key 用 if/then 绑定：只有当前 template_key 对应模板声明的字段才允许出现，additionalProperties=false 兜底。",
+  "fields 只允许模型撰写的提示类字段；事实字段（如活动时间 activity_time、合同编号 contract_no、报修单号 ticket_no、金额 amount）一律不得出现在 fields 里。",
+  "thing 类型：≤20 字（maxLength=20）。",
+  "phrase 类型：≤5 个汉字（maxLength=5 且 pattern 限定汉字）。",
+  "character_string 类型：≤32 位字母数字（maxLength=32 且 pattern 限定 [A-Za-z0-9]）。",
+  "time 类型：ISO 8601 字符串（format=date-time 且 pattern 校验 YYYY-MM-DDTHH:MM:SS+时区）。",
+  "in_app 必含 title（≤30 字）、body（≤200 字）、action_text（≤6 字），三者皆必填。",
+  "顶层字段只允许 notice_type / subscribe_message / in_app / lint_issues 四个，lint_issues 可选。",
+  "所有对象一律 additionalProperties=false。",
+  "CI 检查必须有 10 条：yaml 与 Schema 一致性、notice_type 取值、template_key 取值、if/then 绑定存在、additionalProperties=false、4 类类型约束、in_app 三个长度、事实字段禁止、lint_issues 可选性、Schema 可被 jsonschema 校验。",
+  "校验通过的内容只进复核队列：样例里 queue_state 必须是 pending_review，不得出现 sent / delivered。",
+  "AI 不计算金额：fields 与 in_app 中不得出现 amount / fee / price / 金额 类字段或取值。"
+ ],
+ "pages": [],
+ "states": [],
+ "shots": [],
+ "interactions": [],
+ "mutations": [
+  [
+   "M1 thing 的 maxLength 写死成 99",
+   "pkg/engine.py",
+   "        return {\"type\": \"string\", \"minLength\": 1, \"maxLength\": int(max_len)}",
+   "        return {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 99}"
+  ],
+  [
+   "M2 phrase 去掉汉字 pattern（任意字符都收）",
+   "pkg/engine.py",
+   "\"pattern\": RE_HAN, \"description\": \"phrase：不超过 %d 个汉字\" % int(max_len)}",
+   "\"description\": \"phrase：不超过 %d 个汉字\" % int(max_len)}"
+  ],
+  [
+   "M3 character_string 去掉字母数字 pattern",
+   "pkg/engine.py",
+   "\"pattern\": RE_ALNUM, \"description\": \"character_string：不超过 %d 位字母数字\" % int(max_len)}",
+   "\"description\": \"character_string：不超过 %d 位字母数字\" % int(max_len)}"
+  ],
+  [
+   "M4 time 去掉 ISO 8601 约束",
+   "pkg/engine.py",
+   "        return {\"type\": \"string\", \"format\": \"date-time\", \"pattern\": RE_ISO,\n                \"description\": \"time：ISO 8601\"}",
+   "        return {\"type\": \"string\", \"description\": \"time：ISO 8601\"}"
+  ],
+  [
+   "M5 顶层 additionalProperties 改成 True（越界字段放行）",
+   "pkg/engine.py",
+   "        \"type\": \"object\",\n        \"additionalProperties\": False,\n        \"required\": [\"notice_type\", \"subscribe_message\", \"in_app\"],",
+   "        \"type\": \"object\",\n        \"additionalProperties\": True,\n        \"required\": [\"notice_type\", \"subscribe_message\", \"in_app\"],"
+  ],
+  [
+   "M6 fields 的 additionalProperties 改成 True（事实字段可混入）",
+   "pkg/engine.py",
+   "                    \"fields\": {\"type\": \"object\", \"additionalProperties\": False,\n                               \"required\": required, \"properties\": sub_props},",
+   "                    \"fields\": {\"type\": \"object\", \"additionalProperties\": True,\n                               \"required\": required, \"properties\": sub_props},"
+  ],
+  [
+   "M7 去掉 if/then 绑定（allOf 清空）",
+   "pkg/engine.py",
+   "    return {\n        \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",",
+   "    all_of = []\n    return {\n        \"$schema\": \"https://json-schema.org/draft/2020-12/schema\","
+  ],
+  [
+   "M8 in_app.title 上限 30 改 300",
+   "pkg/engine.py",
+   "\"title\": {\"type\": \"string\", \"minLength\": 1,\n                          \"maxLength\": int(inapp[\"title_max_len\"])},",
+   "\"title\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 300},"
+  ],
+  [
+   "M9 内置校验器忽略 maxLength（检查器失明）",
+   "pkg/engine.py",
+   "        if \"maxLength\" in s and len(v) > s[\"maxLength\"]:",
+   "        if False and len(v) > s.get(\"maxLength\", 0):"
+  ],
+  [
+   "M10 内置校验器忽略 additionalProperties（检查器失明）",
+   "pkg/engine.py",
+   "        if s.get(\"additionalProperties\") is False:",
+   "        if False:"
+  ],
+  [
+   "M11 yaml 把事实字段 activity_time 写进活动模板 fields",
+   "config/ops/notice_templates.yaml",
+   "      - name: phrase3\n        type: phrase\n        desc: 温馨提示",
+   "      - name: phrase3\n        type: phrase\n        desc: 温馨提示\n      - name: activity_time\n        type: time\n        desc: 活动时间（事实）"
+  ],
+  [
+   "M12 notice_type enum 少一个（删 visit_invite 模板）",
+   "config/ops/notice_templates.yaml",
+   "  - key: visit_invite",
+   "  - key: visit_invite_removed"
+  ],
+  [
+   "M13 内置校验器忽略 pattern（检查器失明）",
+   "pkg/engine.py",
+   "        if \"pattern\" in s:\n            import re as _re\n            if not _re.search(s[\"pattern\"], v):",
+   "        if False:\n            import re as _re\n            if False:"
+  ],
+  [
+   "M14 lint_issues 变成必填",
+   "pkg/engine.py",
+   "        \"required\": [\"notice_type\", \"subscribe_message\", \"in_app\"],\n        \"properties\": props,",
+   "        \"required\": [\"notice_type\", \"subscribe_message\", \"in_app\", \"lint_issues\"],\n        \"properties\": props,"
+  ]
+ ],
+ "acs": [
+  [
+   "AC1",
+   "修改 yaml 中某字段 max_len 后重新生成，Schema 中对应 maxLength 随之改变（单元测试）",
+   "原文：修改 yaml 中某字段 max_len 后重新生成，Schema 中对应 maxLength 随之改变（单元测试） —— 实测把 max_len 4→7 后重跑生成，读交付树 Schema 的 maxLength 从 4 变 7；另改类型级 thing 20→23，6 个 thing 字段全部变 23、未变的为 0；反证：只改 yaml 不重新生成时 --check 必须退出码 2，证明「随之改变」不是永真。7 与 23 硬编码字面量，不读引擎常量。",
+   "python tools/verify.py 2>&1 | grep \"\\[AC1\\]\"",
+   [
+    "[PASS] [AC1]",
+    "[FAIL] [AC1]"
+   ]
+  ],
+  [
+   "AC2",
+   "yaml 与 Schema 不一致时 CI 检查失败（附失败输出）",
+   "原文：yaml 与 Schema 不一致时 CI 检查失败（附失败输出） —— 手工把盘上 Schema 的 maxLength 4→9 后跑 --check，退出码须为 2，失败输出须点名第一处差异的行号与两侧原文（第 234 行：盘上 \"maxLength\": 4 / 应为 7）；反证：未改动的交付树 --check 退出码须为 0，证明非 0 才是有意义的失败信号、不是恒失败；ci_check.py 十条检查全过时 PASS=10 FAIL=0。",
+   "python tools/verify.py 2>&1 | grep \"\\[AC2\\]\"",
+   [
+    "[PASS] [AC2]",
+    "[FAIL] [AC2]"
+   ]
+  ],
+  [
+   "AC3",
+   "fields 中出现事实字段（如活动时间）的样例校验失败（单元测试）",
+   "原文：fields 中出现事实字段（如活动时间）的样例校验失败（单元测试） —— 6 个事实字段 activity_time / contract_no / ticket_no / amount / fee / price 逐个塞进 fields，每个都必须被拒，内置与官方 jsonschema 两条路径都为 False、未拒的须为 0；归因分离：同一份样例仅删掉 activity_time 后必须通过，证明拒因是该字段而非别的错；错误原文点名「不允许出现字段 'activity_time'（additionalProperties=false）」。",
+   "python tools/verify.py 2>&1 | grep \"\\[AC3\\]\"",
+   [
+    "[PASS] [AC3]",
+    "[FAIL] [AC3]"
+   ]
+  ],
+  [
+   "AC4",
+   "10 份样例中合法 5 份通过、非法 5 份失败（测试输出）",
+   "原文：10 份样例中合法 5 份通过、非法 5 份失败（测试输出） —— 逐份核对不是只数总数：通过 5 份 / 失败 5 份，不符预期的为 0；5 种 notice_type 各 1 合法 1 非法全覆盖，缺配对的为 0；内置零依赖校验器与官方 jsonschema 在 10 份样例上结论分歧 0 条（第二条独立路径）；pytest 39 passed。",
+   "python tools/verify.py 2>&1 | grep \"\\[AC4\\]\"",
+   [
+    "[PASS] [AC4]",
+    "[FAIL] [AC4]"
+   ]
+  ]
+ ],
+ "deliverables": []
+}

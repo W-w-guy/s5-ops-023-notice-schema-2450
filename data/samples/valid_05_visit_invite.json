@@ -1,0 +1,17 @@
+{
+  "notice_type": "visit_invite",
+  "subscribe_message": {
+    "template_key": "visit_invite",
+    "fields": {
+      "thing1": "示例空间二号站",
+      "time2": "2026-03-12T10:30:00+08:00",
+      "thing3": "请携带身份证件"
+    }
+  },
+  "in_app": {
+    "title": "参观邀约",
+    "body": "诚邀你于 2026-03-12 10:30 参观「示例空间二号站」，届时将有招商顾问带你了解空间与配套。",
+    "action_text": "确认到场"
+  },
+  "lint_issues": []
+}

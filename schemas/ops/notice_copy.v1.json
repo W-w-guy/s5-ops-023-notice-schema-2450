@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "notice_copy.v1",
+  "title": "通知文案输出 Schema（由 notice_templates.yaml 生成，请勿手改）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "notice_type",
+    "subscribe_message",
+    "in_app"
+  ],
+  "properties": {
+    "notice_type": {
+      "type": "string",
+      "enum": [
+        "activity_remind",
+        "member_review",
+        "lease_expire",
+        "repair_progress",
+        "visit_invite"
+      ]
+    },
+    "subscribe_message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_key",
+        "fields"
+      ],
+      "properties": {
+        "template_key": {
+          "type": "string",
+          "enum": [
+            "activity_remind",
+            "member_review",
+            "lease_expire",
+            "repair_progress",
+            "visit_invite"
+          ]
+        },
+        "fields": {
+          "type": "object"
+        }
+      }
+    },
+    "in_app": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "body",
+        "action_text"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "action_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6
+        }
+      }
+    },
+    "lint_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "notice_type": {
+            "const": "activity_remind"
+          }
+        },
+        "required": [
+          "notice_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "activity_remind"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "thing1",
+                  "time2",
+                  "phrase3"
+                ],
+                "properties": {
+                  "thing1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  "time2": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$",
+                    "description": "time：ISO 8601"
+                  },
+                  "phrase3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5,
+                    "pattern": "^[\\u4e00-\\u9fa5]+$",
+                    "description": "phrase：不超过 5 个汉字"
+                  }
+                }
+              }
+            },
+            "required": [
+              "template_key",
+              "fields"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "notice_type": {
+            "const": "member_review"
+          }
+        },
+        "required": [
+          "notice_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "member_review"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "thing1",
+                  "phrase2",
+                  "character_string3"
+                ],
+                "properties": {
+                  "thing1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  "phrase2": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5,
+                    "pattern": "^[\\u4e00-\\u9fa5]+$",
+                    "description": "phrase：不超过 5 个汉字"
+                  },
+                  "character_string3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9]+$",
+                    "description": "character_string：不超过 32 位字母数字"
+                  }
+                }
+              }
+            },
+            "required": [
+              "template_key",
+              "fields"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "notice_type": {
+            "const": "lease_expire"
+          }
+        },
+        "required": [
+          "notice_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "lease_expire"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "thing1",
+                  "time2",
+                  "phrase3"
+                ],
+                "properties": {
+                  "thing1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  "time2": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$",
+                    "description": "time：ISO 8601"
+                  },
+                  "phrase3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4,
+                    "pattern": "^[\\u4e00-\\u9fa5]+$",
+                    "description": "phrase：不超过 4 个汉字"
+                  }
+                }
+              }
+            },
+            "required": [
+              "template_key",
+              "fields"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "notice_type": {
+            "const": "repair_progress"
+          }
+        },
+        "required": [
+          "notice_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "repair_progress"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "thing1",
+                  "phrase2",
+                  "character_string3"
+                ],
+                "properties": {
+                  "thing1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  "phrase2": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5,
+                    "pattern": "^[\\u4e00-\\u9fa5]+$",
+                    "description": "phrase：不超过 5 个汉字"
+                  },
+                  "character_string3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9]+$",
+                    "description": "character_string：不超过 32 位字母数字"
+                  }
+                }
+              }
+            },
+            "required": [
+              "template_key",
+              "fields"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "notice_type": {
+            "const": "visit_invite"
+          }
+        },
+        "required": [
+          "notice_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "visit_invite"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "thing1",
+                  "time2",
+                  "thing3"
+                ],
+                "properties": {
+                  "thing1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  "time2": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$",
+                    "description": "time：ISO 8601"
+                  },
+                  "thing3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  }
+                }
+              }
+            },
+            "required": [
+              "template_key",
+              "fields"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+# 订阅消息模板配置（本单唯一数据源）
+# 约定：
+#   - notice_type 恰为 5 种
+#   - fields 只放【模型可撰写的提示类字段】；事实字段（时间/单号/金额）由系统填，不进 fields
+#   - 字段可用 max_len 覆盖类型默认上限；不写则取 type_limits
+version: "v1"
+schema_id: "notice_copy.v1"
+
+type_limits:
+  thing: 20
+  phrase: 5
+  character_string: 32
+  time: 0          # time 用 ISO 8601，不按长度限
+
+in_app:
+  title_max_len: 30
+  body_max_len: 200
+  action_text_max_len: 6
+
+# 事实字段黑名单：任何出现在 fields 里的事实字段都必须判失败
+fact_fields:
+  - activity_time
+  - contract_no
+  - ticket_no
+  - amount
+  - fee
+  - price
+
+notice_types:
+  - key: activity_remind
+    name: 活动报名提醒
+    fields:
+      - name: thing1
+        type: thing
+        desc: 活动名称
+      - name: time2
+        type: time
+        desc: 提醒时间
+      - name: phrase3
+        type: phrase
+        desc: 温馨提示
+  - key: member_review
+    name: 入会审核结果
+    fields:
+      - name: thing1
+        type: thing
+        desc: 企业名称
+      - name: phrase2
+        type: phrase
+        desc: 审核结论
+      - name: character_string3
+        type: character_string
+        desc: 申请编号
+  - key: lease_expire
+    name: 租约到期提醒
+    fields:
+      - name: thing1
+        type: thing
+        desc: 空间单元名称
+      - name: time2
+        type: time
+        desc: 到期日
+      - name: phrase3
+        type: phrase
+        max_len: 4
+        desc: 处理建议
+  - key: repair_progress
+    name: 报修处理进度
+    fields:
+      - name: thing1
+        type: thing
+        desc: 报修事项
+      - name: phrase2
+        type: phrase
+        desc: 当前进度
+      - name: character_string3
+        type: character_string
+        desc: 处理人
+  - key: visit_invite
+    name: 参观邀约
+    fields:
+      - name: thing1
+        type: thing
+        desc: 参观场地
+      - name: time2
+        type: time
+        desc: 邀约时间
+      - name: thing3
+        type: thing
+        desc: 注意事项

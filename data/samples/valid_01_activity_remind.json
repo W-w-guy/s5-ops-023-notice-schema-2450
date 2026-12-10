@@ -1,0 +1,17 @@
+{
+  "notice_type": "activity_remind",
+  "subscribe_message": {
+    "template_key": "activity_remind",
+    "fields": {
+      "thing1": "示例产业园区春季对接会",
+      "time2": "2026-03-10T14:00:00+08:00",
+      "phrase3": "请准时到场"
+    }
+  },
+  "in_app": {
+    "title": "活动报名提醒",
+    "body": "你报名的「示例产业园区春季对接会」将于 2026-03-10 14:00 开始，地点在示例空间一号站。请提前 15 分钟到场签到。",
+    "action_text": "查看详情"
+  },
+  "lint_issues": []
+}

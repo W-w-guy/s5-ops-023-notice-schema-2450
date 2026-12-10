@@ -1,0 +1,18 @@
+{
+  "notice_type": "repair_progress",
+  "subscribe_message": {
+    "template_key": "repair_progress",
+    "fields": {
+      "thing1": "示例空间一号站空调不制冷",
+      "phrase2": "已派单",
+      "character_string3": "WX2026B00042",
+      "thing4": "多出来的字段"
+    }
+  },
+  "in_app": {
+    "title": "报修处理进度",
+    "body": "报修已派单。",
+    "action_text": "查看进度"
+  },
+  "lint_issues": []
+}

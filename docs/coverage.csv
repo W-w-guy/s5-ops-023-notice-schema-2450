@@ -1,0 +1,6 @@
+category_id,category,example_ids
+activity_remind,activity_remind 字段,activity_remind.thing1 activity_remind.time2 activity_remind.phrase3
+member_review,member_review 字段,member_review.thing1 member_review.phrase2 member_review.character_string3
+lease_expire,lease_expire 字段,lease_expire.thing1 lease_expire.time2 lease_expire.phrase3
+repair_progress,repair_progress 字段,repair_progress.thing1 repair_progress.phrase2 repair_progress.character_string3
+visit_invite,visit_invite 字段,visit_invite.thing1 visit_invite.time2 visit_invite.thing3

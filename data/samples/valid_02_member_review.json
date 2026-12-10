@@ -1,0 +1,17 @@
+{
+  "notice_type": "member_review",
+  "subscribe_message": {
+    "template_key": "member_review",
+    "fields": {
+      "thing1": "示例科技有限公司",
+      "phrase2": "审核通过",
+      "character_string3": "MB2026A00017"
+    }
+  },
+  "in_app": {
+    "title": "入会审核结果",
+    "body": "「示例科技有限公司」的入会申请已审核通过，可开始使用会员权益。",
+    "action_text": "进入工作台"
+  },
+  "lint_issues": []
+}

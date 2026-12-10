@@ -1,0 +1,16 @@
+field_id,notice_type,template_key,field_name,field_type,max_len,allowed_chars,is_fact_field
+activity_remind.thing1,activity_remind,activity_remind,thing1,thing,20,任意,否
+activity_remind.time2,activity_remind,activity_remind,time2,time,0,ISO8601,否
+activity_remind.phrase3,activity_remind,activity_remind,phrase3,phrase,5,汉字,否
+member_review.thing1,member_review,member_review,thing1,thing,20,任意,否
+member_review.phrase2,member_review,member_review,phrase2,phrase,5,汉字,否
+member_review.character_string3,member_review,member_review,character_string3,character_string,32,字母数字,否
+lease_expire.thing1,lease_expire,lease_expire,thing1,thing,20,任意,否
+lease_expire.time2,lease_expire,lease_expire,time2,time,0,ISO8601,否
+lease_expire.phrase3,lease_expire,lease_expire,phrase3,phrase,4,汉字,否
+repair_progress.thing1,repair_progress,repair_progress,thing1,thing,20,任意,否
+repair_progress.phrase2,repair_progress,repair_progress,phrase2,phrase,5,汉字,否
+repair_progress.character_string3,repair_progress,repair_progress,character_string3,character_string,32,字母数字,否
+visit_invite.thing1,visit_invite,visit_invite,thing1,thing,20,任意,否
+visit_invite.time2,visit_invite,visit_invite,time2,time,0,ISO8601,否
+visit_invite.thing3,visit_invite,visit_invite,thing3,thing,20,任意,否

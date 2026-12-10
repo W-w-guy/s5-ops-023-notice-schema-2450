@@ -1,0 +1,17 @@
+{
+  "notice_type": "lease_expire",
+  "subscribe_message": {
+    "template_key": "lease_expire",
+    "fields": {
+      "thing1": "示例空间一号站 A-301",
+      "time2": "2026-06-30T00:00:00+08:00",
+      "phrase3": "请续约"
+    }
+  },
+  "in_app": {
+    "title": "租约到期提醒",
+    "body": "你负责的「示例空间一号站 A-301」租约将于 2026-06-30 到期，请及时联系会员确认续约意向。",
+    "action_text": "去续约"
+  },
+  "lint_issues": []
+}
