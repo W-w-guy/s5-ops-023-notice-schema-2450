@@ -1,0 +1,13 @@
+[OK] 原件必须全绿 rc=0
+[ OK ] I01 删除生成的 Schema 文件 -> 被抓到（1 条 FAIL）  [FAIL] 断言器异常 FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MSI\\Ap
+[ OK ] I02 删除数据源 yaml -> 被抓到（1 条 FAIL）  [FAIL] 无法载入 pkg/checks.py：FileNotFoundError: [Errno 2] No such file or directory: 'C:\\U
+[ OK ] I03 删除生成脚本 -> 被抓到（1 条 FAIL）  [FAIL] 断言器异常 FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MSI\\Ap
+[ OK ] I04 删除一份合法样例 -> 被抓到（4 条 FAIL）  [FAIL] [AC2] tools/ci_check.py 十条检查全部通过 CI 退出码=2 ｜ PASS=9 FAIL=1（须 10/0）
+[ OK ] I05 删除一份非法样例 -> 被抓到（4 条 FAIL）  [FAIL] [AC2] tools/ci_check.py 十条检查全部通过 CI 退出码=2 ｜ PASS=9 FAIL=1（须 10/0）
+[ OK ] I06 把 CI 失败输出证据截成 100 字节（空壳文档） -> 被抓到（1 条 FAIL）  [FAIL] [交付物] CI 失败输出证据（docs/CI_FAILURE_EVIDENCE.md） 存在=True 字节=100（阈值 800）
+[ OK ] I07 把样例索引截成 50 字节 -> 被抓到（1 条 FAIL）  [FAIL] [交付物] 10 份样例索引（docs/samples_index.md） 存在=True 字节=50（阈值 800）
+[ OK ] I08 取值 helper 恒返回空 schema（检查器失明） -> 被抓到（8 条 FAIL）  [FAIL] [AC1] 改 yaml 中某字段 max_len（4→7）重新生成后，Schema 对应 maxLength 随之改变 改动前 maxLength=None（读
+[ OK ] I09 事实字段黑名单被清空（检查器失明） -> 被抓到（2 条 FAIL）  [FAIL] [AC3] 确实逐个测了全部 6 个事实字段（数量与名单双重核对，防循环空转） 实测测试了 0 个字段 []（须恰为 6 个、名单与字面量逐字相同）
+[ OK ] I10 内置校验器恒返回通过（检查器失明） -> 被抓到（9 条 FAIL）  [FAIL] [AC2] tools/ci_check.py 十条检查全部通过 CI 退出码=2 ｜ PASS=9 FAIL=1（须 10/0）
+[ OK ] 交付树只读校验（注入全程不得改动交付树）差异=0 []
+INJECT SUMMARY  抓到 10/10，未抓 0，失效 0

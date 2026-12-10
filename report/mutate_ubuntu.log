@@ -1,0 +1,16 @@
+[OK] 原件必须全绿 rc=0
+[ OK ] M1 thing 的 maxLength 写死成 99 -> 被抓到 ['SUMMARY 26/29 PASS']
+[ OK ] M2 phrase 去掉汉字 pattern（任意字符都收） -> 被抓到 ['SUMMARY 28/29 PASS']
+[ OK ] M3 character_string 去掉字母数字 pattern -> 被抓到 ['SUMMARY 28/29 PASS']
+[ OK ] M4 time 去掉 ISO 8601 约束 -> 被抓到 ['SUMMARY 26/29 PASS']
+[ OK ] M5 顶层 additionalProperties 改成 True（越界字段放行） -> 被抓到 ['SUMMARY 28/29 PASS']
+[ OK ] M6 fields 的 additionalProperties 改成 True（事实字段可混入） -> 被抓到 ['SUMMARY 25/29 PASS']
+[ OK ] M7 去掉 if/then 绑定（allOf 清空） -> 被抓到 ['SUMMARY 15/29 PASS']
+[ OK ] M8 in_app.title 上限 30 改 300 -> 被抓到 ['SUMMARY 28/29 PASS']
+[ OK ] M9 内置校验器忽略 maxLength（检查器失明） -> 被抓到 ['SUMMARY 25/29 PASS']
+[ OK ] M10 内置校验器忽略 additionalProperties（检查器失明） -> 被抓到 ['SUMMARY 24/29 PASS']
+[ OK ] M11 yaml 把事实字段 activity_time 写进活动模板 fields -> 被抓到 ['gen 阶段即失败']
+[ OK ] M12 notice_type enum 少一个（删 visit_invite 模板） -> 被抓到 ['SUMMARY 26/29 PASS']
+[ OK ] M13 内置校验器忽略 pattern（检查器失明） -> 被抓到 ['SUMMARY 27/29 PASS']
+[ OK ] M14 lint_issues 变成必填 -> 被抓到 ['SUMMARY 23/29 PASS']
+MUTATION PASS（14/14 被抓到）
